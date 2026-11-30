@@ -54,12 +54,6 @@
     <Compile Include="Cliente.Designer.cs">
       <DependentUpon>Cliente.cs</DependentUpon>
     </Compile>
-    <Compile Include="Detalle_Pedido.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Detalle_Pedido.Designer.cs">
-      <DependentUpon>Detalle_Pedido.cs</DependentUpon>
-    </Compile>
     <Compile Include="Empleado.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -116,12 +110,6 @@
     <Compile Include="Insumo.Designer.cs">
       <DependentUpon>Insumo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pedido.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Pedido.Designer.cs">
-      <DependentUpon>Pedido.cs</DependentUpon>
-    </Compile>
     <Compile Include="Plato.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -154,17 +142,8 @@
     <Compile Include="Sede.Designer.cs">
       <DependentUpon>Sede.cs</DependentUpon>
     </Compile>
-    <Compile Include="Venta.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Venta.Designer.cs">
-      <DependentUpon>Venta.cs</DependentUpon>
-    </Compile>
     <EmbeddedResource Include="Cliente.resx">
       <DependentUpon>Cliente.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Detalle_Pedido.resx">
-      <DependentUpon>Detalle_Pedido.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Empleado.resx">
       <DependentUpon>Empleado.cs</DependentUpon>
@@ -193,9 +172,6 @@
     <EmbeddedResource Include="Insumo.resx">
       <DependentUpon>Insumo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pedido.resx">
-      <DependentUpon>Pedido.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Plato.resx">
       <DependentUpon>Plato.cs</DependentUpon>
     </EmbeddedResource>
@@ -219,9 +195,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Sede.resx">
       <DependentUpon>Sede.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Venta.resx">
-      <DependentUpon>Venta.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
