@@ -49,9 +49,15 @@ namespace ENTIDADES
         public int Cantidad { get; set; }
         public decimal Precio { get; set; }
 
+        // Sin ID_Detalle_Venta es la opción "toda la compra"
         public string Descripcion
         {
-            get { return Cantidad + " x " + Nom_Plato + "  (S/ " + Precio.ToString("N2") + ")"; }
+            get
+            {
+                if (ID_Detalle_Venta == null)
+                    return Nom_Plato;
+                return Cantidad + " x " + Nom_Plato + "  (S/ " + Precio.ToString("N2") + ")";
+            }
         }
     }
 }
