@@ -80,6 +80,9 @@
     <Compile Include="FrmCocina.Designer.cs">
       <DependentUpon>FrmCocina.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmHistorialCaja.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmInventario.cs">
       <SubType>Form</SubType>
     </Compile>

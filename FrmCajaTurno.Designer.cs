@@ -24,6 +24,8 @@ namespace RESTAURANTEFINAL
             this.lblEstado = new Label();
             this.lblTurno = new Label();
             this.btnActualizar = new Button();
+            this.btnHistorial = new Button();
+            this.chkConteo = new CheckBox();
 
             this.pnlContenido = new Panel();
 
@@ -101,7 +103,7 @@ namespace RESTAURANTEFINAL
             this.lblEstado.Name = "lblEstado";
 
             this.lblTurno.Location = new Point(18, 48);
-            this.lblTurno.Size = new Size(780, 26);
+            this.lblTurno.Size = new Size(680, 26);
             this.lblTurno.Anchor = AnchorStyles.Top
                 | AnchorStyles.Left | AnchorStyles.Right;
             this.lblTurno.ForeColor = Color.FromArgb(97, 97, 97);
@@ -116,9 +118,20 @@ namespace RESTAURANTEFINAL
             this.btnActualizar.Click +=
                 new System.EventHandler(this.btnActualizar_Click);
 
+            this.btnHistorial.Location = new Point(714, 22);
+            this.btnHistorial.Size = new Size(150, 38);
+            this.btnHistorial.Anchor =
+                AnchorStyles.Top | AnchorStyles.Right;
+            this.btnHistorial.Text = "Historial";
+            this.btnHistorial.Name = "btnHistorial";
+            this.btnHistorial.Visible = false;
+            this.btnHistorial.Click +=
+                new System.EventHandler(this.btnHistorial_Click);
+
             this.pnlEstado.Controls.Add(this.lblEstado);
             this.pnlEstado.Controls.Add(this.lblTurno);
             this.pnlEstado.Controls.Add(this.btnActualizar);
+            this.pnlEstado.Controls.Add(this.btnHistorial);
 
             // --------------------------------------------- Contenido
 
@@ -203,6 +216,15 @@ namespace RESTAURANTEFINAL
             this.grpApertura.Controls.Add(this.btnAbrir);
 
             this.pnlApertura.Controls.Add(this.grpApertura);
+
+            this.chkConteo.Location = new Point(16, 89);
+            this.chkConteo.Size = new Size(316, 25);
+            this.chkConteo.Text = "Confirmo el efectivo contado";
+            this.chkConteo.Font = new Font("Segoe UI", 9F);
+            this.chkConteo.Name = "chkConteo";
+            this.chkConteo.Checked = false;
+            this.chkConteo.CheckedChanged +=
+                new System.EventHandler(this.chkConteo_CheckedChanged);
 
             // ------------------------------------------ Turno abierto
 
@@ -361,7 +383,7 @@ namespace RESTAURANTEFINAL
                 new System.EventHandler(
                     this.nudEfectivoContado_ValueChanged);
 
-            this.lblDiferencia.Location = new Point(16, 100);
+            this.lblDiferencia.Location = new Point(16, 120);
             this.lblDiferencia.Size = new Size(316, 60);
             this.lblDiferencia.BackColor =
                 Color.FromArgb(245, 245, 245);
@@ -372,11 +394,11 @@ namespace RESTAURANTEFINAL
             this.lblDiferencia.Text = "Diferencia\nS/ 0.00";
 
             this.lblObsCierre.AutoSize = true;
-            this.lblObsCierre.Location = new Point(16, 175);
+            this.lblObsCierre.Location = new Point(16, 188);
             this.lblObsCierre.Text = "Observaciones";
 
-            this.txtObsCierre.Location = new Point(16, 202);
-            this.txtObsCierre.Size = new Size(316, 75);
+            this.txtObsCierre.Location = new Point(16, 210);
+            this.txtObsCierre.Size = new Size(316, 65);
             this.txtObsCierre.Multiline = true;
             this.txtObsCierre.MaxLength = 250;
             this.txtObsCierre.ScrollBars = ScrollBars.Vertical;
@@ -396,6 +418,7 @@ namespace RESTAURANTEFINAL
             this.grpCierre.Controls.Add(this.lblObsCierre);
             this.grpCierre.Controls.Add(this.txtObsCierre);
             this.grpCierre.Controls.Add(this.btnCerrar);
+            this.grpCierre.Controls.Add(this.chkConteo);
 
             this.pnlTurno.Controls.Add(this.grpVentas);
             this.pnlTurno.Controls.Add(this.grpCierre);
@@ -451,6 +474,8 @@ namespace RESTAURANTEFINAL
         private Label lblTurno;
         private Button btnActualizar;
 
+        private Button btnHistorial;
+
         private Panel pnlContenido;
         private Panel pnlApertura;
         private GroupBox grpApertura;
@@ -459,6 +484,8 @@ namespace RESTAURANTEFINAL
         private Label lblSede;
         private Label lblMontoInicial;
         private Label lblObsApertura;
+
+        private CheckBox chkConteo;
 
         private TextBox txtResponsable;
         private TextBox txtSede;

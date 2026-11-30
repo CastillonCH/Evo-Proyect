@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Data;
 using ENTIDADES;
 
 namespace NEGOCIO
@@ -80,9 +81,64 @@ namespace NEGOCIO
             return _repositorio.Abrir(turno);
         }
 
-        public void Cerrar(ENTIDAD_USUARIO usuario,
-            int idTurno, decimal efectivoContado,
-            string observacion)
+
+        // -------------------------------------------- Historial
+
+        public static bool Puede_Ver_Historial(
+            ENTIDAD_USUARIO usuario)
+        {
+            return usuario != null
+                && usuario.Activo
+                && usuario.Perfil == ADMINISTRADOR;
+        }
+
+        public DataTable Cargar_Sedes(ENTIDAD_USUARIO usuario)
+        {
+            Validar_Administrador(usuario);
+
+            return _repositorio.Cargar_Sedes();
+        }
+
+        public DataTable Cargar_Historial(
+            ENTIDAD_USUARIO usuario,
+            string idSede,
+            DateTime desde,
+            DateTime hasta)
+        {
+            Validar_Administrador(usuario);
+
+            if (desde.Date > hasta.Date)
+                throw new InvalidOperationException(
+                    "La fecha Desde no puede ser mayor que Hasta.");
+
+            if (hasta.Date == DateTime.MaxValue.Date)
+                throw new InvalidOperationException(
+                    "La fecha Hasta no es valida.");
+
+            if (string.IsNullOrWhiteSpace(idSede))
+                idSede = null;
+
+            return _repositorio.Cargar_Historial(
+                idSede, desde.Date, hasta.Date);
+        }
+
+        private static void Validar_Administrador(
+            ENTIDAD_USUARIO usuario)
+        {
+            if (!Puede_Ver_Historial(usuario))
+                throw new InvalidOperationException(
+                    "Solo el administrador puede consultar " +
+                    "el historial de caja.");
+        }
+
+
+        public void Cerrar(
+            ENTIDAD_USUARIO usuario,
+            int idTurno,
+            decimal efectivoContado,
+            string observacion,
+            decimal totalVentasEsperado,
+            decimal totalEfectivoEsperado)
         {
             Validar_Usuario(usuario);
 
@@ -107,7 +163,9 @@ namespace NEGOCIO
                 usuario.ID_Sede,
                 usuario.ID_Usuario,
                 efectivoContado,
-                observacion))
+                observacion,
+                totalVentasEsperado,
+                totalEfectivoEsperado))
             {
                 throw new InvalidOperationException(
                     "La caja ya fue cerrada por otro usuario.");

@@ -228,9 +228,12 @@ namespace DATOS
         }
 
         // Recalcula y guarda los totales al momento del cierre
-        public bool Cerrar(int idTurno, string idSede,
+        public bool Cerrar(
+            int idTurno, string idSede,
             int idUsuario, decimal efectivoContado,
-            string observacion)
+            string observacion,
+            decimal totalVentasEsperado,
+            decimal totalEfectivoEsperado)
         {
             using (SqlConnection connection = CONEXION.Crear())
             {
@@ -260,6 +263,13 @@ namespace DATOS
                             Resumir_Ventas(
                                 connection, transaccion,
                                 turno, fechaCierre);
+
+                        if (resumen.Total_Ventas != totalVentasEsperado || resumen.Total_Efectivo != totalEfectivoEsperado)
+                        {
+                            throw new InvalidOperationException(
+                                "Las ventas del turno han cambiado. " +
+                                "Actualice el resumen y confirme nuevamente el cierre.");
+                        }
 
                         string query =
                             "UPDATE Caja_Turno SET " +
@@ -341,6 +351,107 @@ namespace DATOS
                 return Convert.ToDateTime(cmd.ExecuteScalar());
             }
         }
+
+
+        // ------------------------------------------------ Historial
+
+        public DataTable Cargar_Sedes()
+        {
+            string query =
+                "SELECT ID_Sede, Nom_Sede FROM Sede ORDER BY ID_Sede";
+
+            try
+            {
+                using (SqlConnection connection = CONEXION.Crear())
+                using (SqlDataAdapter da =
+                    new SqlDataAdapter(query, connection))
+                {
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    return dt;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(
+                    "Error al cargar las sedes: " + ex.Message, ex);
+            }
+        }
+
+        public DataTable Cargar_Historial(
+            string idSede, DateTime desde, DateTime hasta)
+        {
+            string query = @"
+        SELECT
+            ct.ID_Caja_Turno AS Turno,
+            s.Nom_Sede AS Sede,
+            ct.Fec_Apertura AS Apertura,
+            CONCAT(ea.Nombre, ' ', ea.Apellido)
+                AS Responsable_Apertura,
+            ct.Fec_Cierre AS Cierre,
+            CASE
+                WHEN ct.ID_Usuario_Cierre IS NULL THEN NULL
+                ELSE CONCAT(ec.Nombre, ' ', ec.Apellido)
+            END AS Responsable_Cierre,
+            ct.Monto_Inicial,
+            ct.Total_Ventas,
+            ct.Total_Efectivo,
+            ct.Efectivo_Esperado,
+            ct.Efectivo_Contado,
+            ct.Diferencia,
+            ct.Estado,
+            ct.Observacion_Apertura,
+            ct.Observacion_Cierre
+        FROM Caja_Turno ct
+        INNER JOIN Sede s
+            ON ct.ID_Sede = s.ID_Sede
+        INNER JOIN Usuario ua
+            ON ct.ID_Usuario_Apertura = ua.ID_Usuario
+        INNER JOIN Empleado ea
+            ON ua.ID_Empleado = ea.ID_Empleado
+        LEFT JOIN Usuario uc
+            ON ct.ID_Usuario_Cierre = uc.ID_Usuario
+        LEFT JOIN Empleado ec
+            ON uc.ID_Empleado = ec.ID_Empleado
+        WHERE (@ID_Sede IS NULL OR ct.ID_Sede = @ID_Sede)
+            AND ct.Fec_Apertura >= @Desde
+            AND ct.Fec_Apertura < @Hasta
+        ORDER BY ct.Fec_Apertura DESC,
+                 ct.ID_Caja_Turno DESC";
+
+            try
+            {
+                using (SqlConnection connection = CONEXION.Crear())
+                using (SqlCommand cmd =
+                    new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.Add(
+                        "@ID_Sede", SqlDbType.VarChar, 20).Value =
+                        (object)idSede ?? DBNull.Value;
+
+                    cmd.Parameters.AddWithValue(
+                        "@Desde", desde.Date);
+
+                    cmd.Parameters.AddWithValue(
+                        "@Hasta", hasta.Date.AddDays(1));
+
+                    using (SqlDataAdapter da =
+                        new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+                        return dt;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(
+                    "Error al cargar el historial de caja: "
+                    + ex.Message, ex);
+            }
+        }
+
 
         // Mantiene la precision monetaria de Caja_Turno
         private static void Agregar_Monto(
