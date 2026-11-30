@@ -32,9 +32,14 @@ namespace DATOS
             SqlTransaction transaccion,
             string idSede)
         {
+
             string query =
                 "SELECT * FROM Caja_Turno " +
+                (transaccion != null
+                    ? "WITH (UPDLOCK, HOLDLOCK) "
+                    : "") +
                 "WHERE ID_Sede = @ID_Sede AND Estado = 'Abierta'";
+
 
             using (SqlCommand cmd =
                 new SqlCommand(query, connection, transaccion))

@@ -42,6 +42,7 @@
             this.pnlLateral = new System.Windows.Forms.Panel();
             this.flpMenu = new System.Windows.Forms.FlowLayoutPanel();
             this.btnCaja = new System.Windows.Forms.Button();
+            this.btnCajaTurno = new System.Windows.Forms.Button();
             this.btnClientes = new System.Windows.Forms.Button();
             this.btnReclamaciones = new System.Windows.Forms.Button();
             this.btnCocina = new System.Windows.Forms.Button();
@@ -193,6 +194,7 @@
             // flpMenu
             // 
             this.flpMenu.Controls.Add(this.btnCaja);
+            this.flpMenu.Controls.Add(this.btnCajaTurno);
             this.flpMenu.Controls.Add(this.btnClientes);
             this.flpMenu.Controls.Add(this.btnReclamaciones);
             this.flpMenu.Controls.Add(this.btnCocina);
@@ -232,6 +234,26 @@
             this.btnCaja.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCaja.UseVisualStyleBackColor = false;
             this.btnCaja.Click += new System.EventHandler(this.btnCaja_Click);
+            //
+            // btnCajaTurno
+            //
+            this.btnCajaTurno.FlatAppearance.BorderSize = 0;
+            this.btnCajaTurno.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 152, 0);
+            this.btnCajaTurno.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(255, 193, 7);
+            this.btnCajaTurno.BackColor = System.Drawing.Color.FromArgb(18, 18, 18);
+            this.btnCajaTurno.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCajaTurno.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCajaTurno.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCajaTurno.ForeColor = System.Drawing.Color.White;
+            this.btnCajaTurno.Margin = new System.Windows.Forms.Padding(0);
+            this.btnCajaTurno.Name = "btnCajaTurno";
+            this.btnCajaTurno.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnCajaTurno.Size = new System.Drawing.Size(230, 48);
+            this.btnCajaTurno.Text = "Control de caja";
+            this.btnCajaTurno.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCajaTurno.UseVisualStyleBackColor = false;
+            this.btnCajaTurno.Visible = false;
+            this.btnCajaTurno.Click += new System.EventHandler(this.btnCajaTurno_Click);
             // 
             // btnClientes
             // 
@@ -542,6 +564,8 @@
         private System.Windows.Forms.Panel pnlLateral;
         private System.Windows.Forms.FlowLayoutPanel flpMenu;
         private System.Windows.Forms.Button btnCaja;
+
+        private System.Windows.Forms.Button btnCajaTurno;
         private System.Windows.Forms.Button btnClientes;
         private System.Windows.Forms.Button btnReclamaciones;
         private System.Windows.Forms.Button btnCocina;

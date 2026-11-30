@@ -90,6 +90,7 @@ namespace RESTAURANTEFINAL
             this.pnlEstado.BackColor = Color.White;
             this.pnlEstado.Dock = DockStyle.Top;
             this.pnlEstado.Height = 86;
+            this.pnlEstado.Size = new Size(1050, 86);
             this.pnlEstado.Name = "pnlEstado";
 
             this.lblEstado.Location = new Point(16, 12);
@@ -337,17 +338,18 @@ namespace RESTAURANTEFINAL
 
             this.grpCierre.Dock = DockStyle.Right;
             this.grpCierre.Width = 350;
+            this.grpCierre.AutoSize = false;
             this.grpCierre.BackColor = Color.White;
             this.grpCierre.Font = new Font(
                 "Segoe UI", 10F, FontStyle.Bold);
             this.grpCierre.Text = "Cierre y cuadre de caja";
             this.grpCierre.Name = "grpCierre";
 
-            this.lblContado.Location = new Point(16, 38);
+            this.lblContado.Location = new Point(16, 28);
             this.lblContado.Size = new Size(310, 25);
             this.lblContado.Text = "Efectivo contado (S/)";
 
-            this.nudEfectivoContado.Location = new Point(16, 69);
+            this.nudEfectivoContado.Location = new Point(16, 55);
             this.nudEfectivoContado.Size = new Size(316, 35);
             this.nudEfectivoContado.DecimalPlaces = 2;
             this.nudEfectivoContado.Maximum = 9999999999.99m;
@@ -359,8 +361,8 @@ namespace RESTAURANTEFINAL
                 new System.EventHandler(
                     this.nudEfectivoContado_ValueChanged);
 
-            this.lblDiferencia.Location = new Point(16, 121);
-            this.lblDiferencia.Size = new Size(316, 70);
+            this.lblDiferencia.Location = new Point(16, 100);
+            this.lblDiferencia.Size = new Size(316, 60);
             this.lblDiferencia.BackColor =
                 Color.FromArgb(245, 245, 245);
             this.lblDiferencia.TextAlign =
@@ -370,18 +372,18 @@ namespace RESTAURANTEFINAL
             this.lblDiferencia.Text = "Diferencia\nS/ 0.00";
 
             this.lblObsCierre.AutoSize = true;
-            this.lblObsCierre.Location = new Point(16, 212);
+            this.lblObsCierre.Location = new Point(16, 175);
             this.lblObsCierre.Text = "Observaciones";
 
-            this.txtObsCierre.Location = new Point(16, 242);
-            this.txtObsCierre.Size = new Size(316, 94);
+            this.txtObsCierre.Location = new Point(16, 202);
+            this.txtObsCierre.Size = new Size(316, 75);
             this.txtObsCierre.Multiline = true;
             this.txtObsCierre.MaxLength = 250;
             this.txtObsCierre.ScrollBars = ScrollBars.Vertical;
             this.txtObsCierre.Font = new Font("Segoe UI", 10F);
             this.txtObsCierre.Name = "txtObsCierre";
 
-            this.btnCerrar.Location = new Point(16, 354);
+            this.btnCerrar.Location = new Point(16, 292);
             this.btnCerrar.Size = new Size(316, 44);
             this.btnCerrar.Text = "Cerrar caja";
             this.btnCerrar.Name = "btnCerrar";

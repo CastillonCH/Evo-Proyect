@@ -35,7 +35,7 @@ namespace RESTAURANTEFINAL
 
             // Cada perfil empieza en su pantalla principal
             if (_usuario.Perfil == CAJERO)
-                btnCaja.PerformClick();
+                btnCajaTurno.PerformClick();
             else if (_usuario.Perfil == COCINA)
                 btnCocina.PerformClick();
             else
@@ -53,6 +53,7 @@ namespace RESTAURANTEFINAL
             bool cocina = _usuario.Perfil == COCINA;
 
             btnCaja.Visible = admin || cajero;
+            btnCajaTurno.Visible = admin || cajero;
             btnClientes.Visible = admin || cajero;
             btnReclamaciones.Visible = admin || cajero;
             btnCocina.Visible = admin || cocina;
@@ -111,6 +112,17 @@ namespace RESTAURANTEFINAL
             FrmCaja caja = new FrmCaja(_fabrica.Productos, _fabrica.Clientes, _fabrica.Crear_Servicio_Venta(),
                                        _fabrica.Comprobantes(), _usuario);
             Abrir_Formulario(caja, "Caja", btnCaja);
+        }
+
+        private void btnCajaTurno_Click(object sender, EventArgs e)
+        {
+            if (_usuario.Perfil != ADMINISTRADOR &&
+                _usuario.Perfil != CAJERO)
+                return;
+
+            FrmCajaTurno cajaTurno = new FrmCajaTurno(_fabrica.Crear_Servicio_Caja_Turno(), _usuario);
+
+            Abrir_Formulario(cajaTurno, "Control de caja", btnCajaTurno);
         }
 
         private void btnClientes_Click(object sender, EventArgs e)
