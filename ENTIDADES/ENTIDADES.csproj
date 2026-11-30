@@ -49,6 +49,7 @@
     <Compile Include="ENTIDAD_PLATO.cs" />
     <Compile Include="ENTIDAD_PLATO_INSUMO.cs" />
     <Compile Include="ENTIDAD_PROMOCION.cs" />
+    <Compile Include="ENTIDAD_RECLAMO.cs" />
     <Compile Include="ENTIDAD_ROL.cs" />
     <Compile Include="ENTIDAD_SEDE.cs" />
     <Compile Include="ENTIDAD_VENTA.cs" />
