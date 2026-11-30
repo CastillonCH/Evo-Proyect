@@ -43,6 +43,7 @@
             this.flpMenu = new System.Windows.Forms.FlowLayoutPanel();
             this.btnCaja = new System.Windows.Forms.Button();
             this.btnClientes = new System.Windows.Forms.Button();
+            this.btnReclamaciones = new System.Windows.Forms.Button();
             this.btnCocina = new System.Windows.Forms.Button();
             this.btnInventario = new System.Windows.Forms.Button();
             this.btnReportes = new System.Windows.Forms.Button();
@@ -193,6 +194,7 @@
             // 
             this.flpMenu.Controls.Add(this.btnCaja);
             this.flpMenu.Controls.Add(this.btnClientes);
+            this.flpMenu.Controls.Add(this.btnReclamaciones);
             this.flpMenu.Controls.Add(this.btnCocina);
             this.flpMenu.Controls.Add(this.btnInventario);
             this.flpMenu.Controls.Add(this.btnReportes);
@@ -249,6 +251,25 @@
             this.btnClientes.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClientes.UseVisualStyleBackColor = false;
             this.btnClientes.Click += new System.EventHandler(this.btnClientes_Click);
+            // 
+            // btnReclamaciones
+            // 
+            this.btnReclamaciones.FlatAppearance.BorderSize = 0;
+            this.btnReclamaciones.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
+            this.btnReclamaciones.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnReclamaciones.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
+            this.btnReclamaciones.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReclamaciones.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReclamaciones.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReclamaciones.ForeColor = System.Drawing.Color.White;
+            this.btnReclamaciones.Margin = new System.Windows.Forms.Padding(0);
+            this.btnReclamaciones.Name = "btnReclamaciones";
+            this.btnReclamaciones.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnReclamaciones.Size = new System.Drawing.Size(230, 48);
+            this.btnReclamaciones.Text = "Libro de Reclamaciones";
+            this.btnReclamaciones.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnReclamaciones.UseVisualStyleBackColor = false;
+            this.btnReclamaciones.Click += new System.EventHandler(this.btnReclamaciones_Click);
             // 
             // btnCocina
             // 
@@ -522,6 +543,7 @@
         private System.Windows.Forms.FlowLayoutPanel flpMenu;
         private System.Windows.Forms.Button btnCaja;
         private System.Windows.Forms.Button btnClientes;
+        private System.Windows.Forms.Button btnReclamaciones;
         private System.Windows.Forms.Button btnCocina;
         private System.Windows.Forms.Button btnInventario;
         private System.Windows.Forms.Button btnReportes;

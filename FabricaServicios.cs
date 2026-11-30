@@ -15,6 +15,7 @@ namespace RESTAURANTEFINAL
         public IInventarioRepositorio Inventario { get; } = new DATOS_INVENTARIO();
         public IUsuarioRepositorio Usuarios { get; } = new DATOS_USUARIO();
         public IReporteRepositorio Reportes { get; } = new DATOS_REPORTE();
+        public IReclamoRepositorio Reclamos { get; } = new DATOS_RECLAMO();
 
         // SOLID: OCP – para agregar un descuento nuevo solo se añade su clase a esta lista
         public List<IReglaDescuento> Reglas_Descuento()
@@ -41,6 +42,11 @@ namespace RESTAURANTEFINAL
         public ServicioInventario Crear_Servicio_Inventario()
         {
             return new ServicioInventario(Inventario);
+        }
+
+        public ServicioReclamos Crear_Servicio_Reclamos()
+        {
+            return new ServicioReclamos(Reclamos);
         }
 
         public ServicioVenta Crear_Servicio_Venta()

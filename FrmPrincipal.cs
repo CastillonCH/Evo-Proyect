@@ -54,6 +54,7 @@ namespace RESTAURANTEFINAL
 
             btnCaja.Visible = admin || cajero;
             btnClientes.Visible = admin || cajero;
+            btnReclamaciones.Visible = admin || cajero;
             btnCocina.Visible = admin || cocina;
             btnInventario.Visible = admin;
             btnReportes.Visible = admin;
@@ -115,6 +116,12 @@ namespace RESTAURANTEFINAL
         private void btnClientes_Click(object sender, EventArgs e)
         {
             Abrir_Formulario(new Cliente(_fabrica.Clientes), "Clientes", btnClientes);
+        }
+
+        private void btnReclamaciones_Click(object sender, EventArgs e)
+        {
+            FrmReclamaciones reclamaciones = new FrmReclamaciones(_fabrica.Crear_Servicio_Reclamos(), _usuario);
+            Abrir_Formulario(reclamaciones, "Libro de Reclamaciones", btnReclamaciones);
         }
 
         private void btnCocina_Click(object sender, EventArgs e)
