@@ -52,6 +52,7 @@
     <Compile Include="DATOS_PLATO.cs" />
     <Compile Include="DATOS_PLATO_INSUMO.cs" />
     <Compile Include="DATOS_PROMOCION.cs" />
+    <Compile Include="DATOS_RECLAMO.cs" />
     <Compile Include="DATOS_REPORTE.cs" />
     <Compile Include="DATOS_ROL.cs" />
     <Compile Include="DATOS_SEDE.cs" />
