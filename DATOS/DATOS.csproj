@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CONEXION.cs" />
+    <Compile Include="DATOS_CAJA_TURNO.cs" />
     <Compile Include="DATOS_CLIENTE.cs" />
     <Compile Include="DATOS_DETALLE_PEDIDO.cs" />
     <Compile Include="DATOS_EMPLEADO.cs" />
