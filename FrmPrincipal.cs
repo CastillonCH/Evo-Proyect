@@ -57,6 +57,7 @@ namespace RESTAURANTEFINAL
             btnReclamaciones.Visible = admin || cajero;
             btnCocina.Visible = admin || cocina;
             btnInventario.Visible = admin;
+            btnProveedoresCompras.Visible = admin;
             btnReportes.Visible = admin;
             btnAdministracion.Visible = admin;
         }
@@ -135,9 +136,16 @@ namespace RESTAURANTEFINAL
             Abrir_Formulario(inventario, "Inventario", btnInventario);
         }
 
+        private void btnProveedoresCompras_Click(object sender, EventArgs e)
+        {
+            FrmProveedoresCompras compras = new FrmProveedoresCompras(_fabrica.Crear_Servicio_Compras(), _usuario);
+            compras.StockActualizado += Mostrar_Alerta_Stock;
+            Abrir_Formulario(compras, "Proveedores y Órdenes de Compra", btnProveedoresCompras);
+        }
+
         private void lblAlerta_Click(object sender, EventArgs e)
         {
-            btnInventario.PerformClick();
+            btnProveedoresCompras.PerformClick();
         }
 
         private void btnReportes_Click(object sender, EventArgs e)

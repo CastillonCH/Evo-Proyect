@@ -116,7 +116,7 @@ namespace DATOS
                                 "ORDER BY i.Nombre", "los insumos");
         }
 
-        // Abastecimiento + Detalle_Abastecimiento + suma al Inventario, en una sola transacción
+        // Abastecimiento directo desde Inventario: guarda proveedor, estado Recibida y suma al Inventario
         public void Registrar_Abastecimiento(ENTIDAD_ABASTECIMIENTO abastecimiento)
         {
             using (SqlConnection connection = CONEXION.Crear())
@@ -129,13 +129,16 @@ namespace DATOS
                         CONEXION.Ultimo_Codigo(connection, transaccion, "Abastecimiento", "ID_Abastecimiento", "AB", 5), "AB", 5);
                     string ultimoDetalle = CONEXION.Ultimo_Codigo(connection, transaccion, "Detalle_Abastecimiento", "ID_Detalle", "DA", 5);
 
-                    string queryCabecera = "INSERT INTO Abastecimiento (ID_Abastecimiento, Fecha_Abastecimiento, ID_Sede) " +
-                                           "VALUES (@ID_Abastecimiento, @Fecha, @ID_Sede)";
+                    string queryCabecera =
+                        "INSERT INTO Abastecimiento (ID_Abastecimiento, Fecha_Abastecimiento, ID_Sede, ID_Proveedor, Estado, Fecha_Recepcion, Comentario) " +
+                        "VALUES (@ID_Abastecimiento, @Fecha, @ID_Sede, @ID_Proveedor, 'Recibida', @Fecha, @Comentario)";
                     using (SqlCommand cmd = new SqlCommand(queryCabecera, connection, transaccion))
                     {
                         cmd.Parameters.AddWithValue("@ID_Abastecimiento", idAbastecimiento);
                         cmd.Parameters.AddWithValue("@Fecha", abastecimiento.Fecha_Abastecimiento);
                         cmd.Parameters.AddWithValue("@ID_Sede", abastecimiento.ID_Sede);
+                        cmd.Parameters.AddWithValue("@ID_Proveedor", abastecimiento.ID_Proveedor);
+                        cmd.Parameters.AddWithValue("@Comentario", (object)abastecimiento.Comentario ?? DBNull.Value);
                         cmd.ExecuteNonQuery();
                     }
 
@@ -144,12 +147,11 @@ namespace DATOS
                         string idDetalle = GeneradorCodigo.Siguiente(ultimoDetalle, "DA", 5);
                         ultimoDetalle = idDetalle;
 
-                        // Inserta el detalle y suma el stock (si el insumo no existe en la sede, crea la fila)
                         string queryDetalle =
                             "INSERT INTO Detalle_Abastecimiento (ID_Detalle, ID_Abastecimiento, ID_Insumo, Cantidad, Precio_Unitario, ID_Proveedor, Comentario) " +
                             "VALUES (@ID_Detalle, @ID_Abastecimiento, @ID_Insumo, @Cantidad, @Precio, @ID_Proveedor, @Comentario); " +
                             "UPDATE Inventario SET Cant_Total = Cant_Total + @Cantidad WHERE ID_Sede = @ID_Sede AND ID_Insumo = @ID_Insumo; " +
-                            "IF @@ROWCOUNT = 0 INSERT INTO Inventario (ID_Sede, ID_Insumo, Cant_Total) VALUES (@ID_Sede, @ID_Insumo, @Cantidad);";
+                            "IF @@ROWCOUNT = 0 INSERT INTO Inventario (ID_Sede, ID_Insumo, Cant_Total, Stock_Minimo) VALUES (@ID_Sede, @ID_Insumo, @Cantidad, 20);";
                         using (SqlCommand cmd = new SqlCommand(queryDetalle, connection, transaccion))
                         {
                             cmd.Parameters.AddWithValue("@ID_Detalle", idDetalle);

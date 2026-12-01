@@ -48,10 +48,12 @@
     <Compile Include="DATOS_EMPLEADO.cs" />
     <Compile Include="DATOS_INSUMO.cs" />
     <Compile Include="DATOS_INVENTARIO.cs" />
+    <Compile Include="DATOS_ORDEN_COMPRA.cs" />
     <Compile Include="DATOS_PEDIDO.cs" />
     <Compile Include="DATOS_PLATO.cs" />
     <Compile Include="DATOS_PLATO_INSUMO.cs" />
     <Compile Include="DATOS_PROMOCION.cs" />
+    <Compile Include="DATOS_PROVEEDOR.cs" />
     <Compile Include="DATOS_RECLAMO.cs" />
     <Compile Include="DATOS_REPORTE.cs" />
     <Compile Include="DATOS_ROL.cs" />
