@@ -9,6 +9,7 @@
 USE [restaurante];
 GO
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;   -- necesario para el indice filtrado UX_Caja_Turno_Sede_Abierta
 GO
 
 -- Registro de apertura y cierre de caja por sede

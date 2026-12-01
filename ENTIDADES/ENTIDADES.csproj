@@ -51,6 +51,7 @@
     <Compile Include="ENTIDAD_MERMA.cs" />
     <Compile Include="ENTIDAD_PLATO_INSUMO.cs" />
     <Compile Include="ENTIDAD_PROMOCION.cs" />
+    <Compile Include="ENTIDAD_PROVEEDOR.cs" />
     <Compile Include="ENTIDAD_RECLAMO.cs" />
     <Compile Include="ENTIDAD_RESUMEN_CAJA.cs" />
     <Compile Include="ENTIDAD_ROL.cs" />
@@ -67,7 +68,6 @@
     <Compile Include="ENTIDAD_RESUMEN_PEDIDO.cs" />
     <Compile Include="ENTIDAD_USUARIO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ENTIDAD_PROVEEDOR.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

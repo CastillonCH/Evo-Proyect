@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
@@ -21,12 +21,31 @@ namespace RESTAURANTEFINAL
             ENTIDAD_USUARIO usuario)
         {
             InitializeComponent();
+            Aplicar_Estilo();
             _servicio = servicio ?? throw new ArgumentNullException(nameof(servicio));
             _servicioInventario = servicioInventario ?? throw new ArgumentNullException(nameof(servicioInventario));
             _usuario = usuario;
 
             Inicializar_Borrador();
             Conectar_Eventos();
+        }
+
+        // Mismo estilo visual que el resto de pantallas del sistema
+        private void Aplicar_Estilo()
+        {
+            Estilo.Grid(dgvDetalleOrden);
+            Estilo.Grid(dgvOrdenes);
+            Estilo.Grid(dgvItemsOrdenGuardada);
+            Estilo.Grid(dgvProveedores);
+            dgvDetalleOrden.ReadOnly = false;   // en el borrador se editan cantidad y precio
+
+            Estilo.Boton(btnSugerirStockBajo, Estilo.Negro);
+            Estilo.Boton(btnCrearOrden, Estilo.Acento);
+            Estilo.Boton(btnRefrescarOrdenes, Estilo.Negro);
+            Estilo.Boton(btnMarcarRecibida, Estilo.Verde);
+            Estilo.Boton(btnNuevoProveedor, Estilo.GrisOscuro);
+            Estilo.Boton(btnGuardarProveedor, Estilo.Acento);
+            Estilo.Boton(btnEliminarProveedor, Estilo.Rojo);
         }
 
         private void Inicializar_Borrador()

@@ -238,8 +238,9 @@ namespace RESTAURANTEFINAL
             this.Controls.Add(this.pnlSuperior);
 
             // FrmMerma
-            this.BackColor = Color.FromArgb(248, 249, 250);
-            this.ClientSize = new Size(980, 540);
+            this.BackColor = Color.FromArgb(245, 245, 245);
+            this.ClientSize = new Size(1050, 690);
+            this.Font = new Font("Segoe UI", 10F);
             this.Load += new EventHandler(this.FrmMerma_Load);
 
             this.pnlSuperior.ResumeLayout(false);

@@ -26,6 +26,9 @@ namespace RESTAURANTEFINAL
             _usuario = usuario;
 
             Estilo.Grid(dgvMermas);
+            Estilo.Boton(btnRegistrar, Estilo.Acento);
+            Estilo.Boton(btnLimpiar, Estilo.GrisOscuro);
+            Estilo.Boton(btnRefrescar, Estilo.Negro);
         }
 
         private void FrmMerma_Load(object sender, EventArgs e)

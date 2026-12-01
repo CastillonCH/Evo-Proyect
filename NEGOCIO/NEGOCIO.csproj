@@ -54,6 +54,7 @@
     <Compile Include="Interfaces\IMermaRepositorio.cs" />
     <Compile Include="Interfaces\IPedidoRepositorio.cs" />
     <Compile Include="Interfaces\IProductoRepositorio.cs" />
+    <Compile Include="Interfaces\IProveedorOrdenCompraRepositorio.cs" />
     <Compile Include="Interfaces\IReclamoRepositorio.cs" />
     <Compile Include="Interfaces\IReporteRepositorio.cs" />
     <Compile Include="Interfaces\IUsuarioRepositorio.cs" />
@@ -66,6 +67,7 @@
     <Compile Include="Servicios\ServicioCajaTurno.cs" />
     <Compile Include="Servicios\ServicioInventario.cs" />
     <Compile Include="Servicios\ServicioMerma.cs" />
+    <Compile Include="Servicios\ServicioProveedorOrdenCompra.cs" />
     <Compile Include="Servicios\ServicioReclamos.cs" />
     <Compile Include="Servicios\ServicioVenta.cs" />
     <Compile Include="Servicios\ValidadorCliente.cs" />
@@ -75,8 +77,6 @@
       <Project>{6bb21d9c-66a9-49bb-83c4-345384b5eb77}</Project>
       <Name>ENTIDADES</Name>
     </ProjectReference>
-    <Compile Include="Interfaces/IProveedorOrdenCompraRepositorio.cs" />
-    <Compile Include="Servicios/ServicioProveedorOrdenCompra.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
