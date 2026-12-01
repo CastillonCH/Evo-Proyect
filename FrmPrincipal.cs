@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using ENTIDADES;
@@ -16,6 +16,7 @@ namespace RESTAURANTEFINAL
         private Form _formularioActual;
         private Button _botonActivo;
         private Color _colorBotonActivo;
+        private Button _btnMermas;
 
         // true cuando el usuario presiona "Cerrar sesión" (Program.cs vuelve a mostrar el login)
         public bool Cerrar_Sesion_Solicitado { get; private set; }
@@ -60,6 +61,49 @@ namespace RESTAURANTEFINAL
             btnInventario.Visible = admin;
             btnReportes.Visible = admin;
             btnAdministracion.Visible = admin;
+
+            Asegurar_Boton_Mermas(admin);
+        }
+
+        private void Asegurar_Boton_Mermas(bool visible)
+        {
+            if (_btnMermas == null && btnInventario.Parent != null)
+            {
+                int nuevoTop = btnInventario.Top + btnInventario.Height;
+
+                _btnMermas = new Button
+                {
+                    Name = "btnMermas",
+                    Text = "Control de mermas",
+                    Left = btnInventario.Left,
+                    Top = nuevoTop,
+                    Width = btnInventario.Width,
+                    Height = btnInventario.Height,
+                    FlatStyle = btnInventario.FlatStyle,
+                    Font = btnInventario.Font,
+                    BackColor = btnInventario.BackColor,
+                    ForeColor = btnInventario.ForeColor,
+                    TextAlign = btnInventario.TextAlign,
+                    Padding = btnInventario.Padding,
+                    UseVisualStyleBackColor = false
+                };
+                _btnMermas.FlatAppearance.BorderSize = 0;
+                _btnMermas.Click += btnMermas_Click;
+
+                btnInventario.Parent.Controls.Add(_btnMermas);
+
+                int desplazamiento = _btnMermas.Height;
+                foreach (Control ctrl in btnInventario.Parent.Controls)
+                {
+                    if (ctrl != _btnMermas && ctrl != btnInventario && ctrl.Top >= nuevoTop)
+                    {
+                        ctrl.Top += desplazamiento;
+                    }
+                }
+            }
+
+            if (_btnMermas != null)
+                _btnMermas.Visible = visible;
         }
 
         private void Mostrar_Alerta_Stock()
@@ -145,6 +189,15 @@ namespace RESTAURANTEFINAL
         {
             FrmInventario inventario = new FrmInventario(_fabrica.Crear_Servicio_Inventario(), _fabrica.Productos, _usuario);
             Abrir_Formulario(inventario, "Inventario", btnInventario);
+        }
+
+        private void btnMermas_Click(object sender, EventArgs e)
+        {
+            FrmMerma merma = new FrmMerma(_fabrica.Crear_Servicio_Merma(),
+                                          _fabrica.Crear_Servicio_Inventario(),
+                                          _fabrica.Inventario,
+                                          _usuario);
+            Abrir_Formulario(merma, "Control de mermas", _btnMermas);
         }
 
         private void lblAlerta_Click(object sender, EventArgs e)
