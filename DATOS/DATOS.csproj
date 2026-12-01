@@ -49,6 +49,7 @@
     <Compile Include="DATOS_EMPLEADO.cs" />
     <Compile Include="DATOS_INSUMO.cs" />
     <Compile Include="DATOS_INVENTARIO.cs" />
+    <Compile Include="DATOS_MERMA.cs" />
     <Compile Include="DATOS_PEDIDO.cs" />
     <Compile Include="DATOS_PLATO.cs" />
     <Compile Include="DATOS_PLATO_INSUMO.cs" />

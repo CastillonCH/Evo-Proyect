@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using DATOS;
 using NEGOCIO;
 
@@ -13,6 +13,7 @@ namespace RESTAURANTEFINAL
         public IPedidoRepositorio Pedidos { get; } = new DATOS_PEDIDO();
         public IVentaRepositorio Ventas { get; } = new DATOS_VENTA();
         public IInventarioRepositorio Inventario { get; } = new DATOS_INVENTARIO();
+        public IMermaRepositorio Mermas { get; } = new DATOS_MERMA();
         public IUsuarioRepositorio Usuarios { get; } = new DATOS_USUARIO();
         public IReporteRepositorio Reportes { get; } = new DATOS_REPORTE();
         public IReclamoRepositorio Reclamos { get; } = new DATOS_RECLAMO();
@@ -54,6 +55,11 @@ namespace RESTAURANTEFINAL
         public ServicioCajaTurno Crear_Servicio_Caja_Turno()
         {
             return new ServicioCajaTurno(CajaTurnos);
+        }
+
+        public ServicioMerma Crear_Servicio_Merma()
+        {
+            return new ServicioMerma(Mermas, Inventario);
         }
 
         public ServicioVenta Crear_Servicio_Venta()
