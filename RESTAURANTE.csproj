@@ -101,6 +101,12 @@
     <Compile Include="FrmMerma.Designer.cs">
       <DependentUpon>FrmMerma.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmPedidosListos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPedidosListos.Designer.cs">
+      <DependentUpon>FrmPedidosListos.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmPestanas.cs">
       <SubType>Form</SubType>
     </Compile>

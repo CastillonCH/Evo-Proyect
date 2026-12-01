@@ -13,6 +13,7 @@ namespace RESTAURANTEFINAL
     {
         private readonly IPedidoRepositorio _pedidos;
         private readonly ENTIDAD_USUARIO _usuario;
+        private FrmPedidosListos _pantallaSalon;   // ventana del salón (una sola a la vez)
 
         // SOLID: DIP – Cocina solo conoce IPedidoRepositorio
         public FrmCocina(IPedidoRepositorio pedidos, ENTIDAD_USUARIO usuario)
@@ -21,6 +22,7 @@ namespace RESTAURANTEFINAL
             _pedidos = pedidos;
             _usuario = usuario;
             Estilo.Boton(btnActualizar, Estilo.Negro);
+            Estilo.Boton(btnPantallaSalon, Estilo.Acento);
         }
 
         private void FrmCocina_Load(object sender, EventArgs e)
@@ -37,6 +39,27 @@ namespace RESTAURANTEFINAL
         private void btnActualizar_Click(object sender, EventArgs e)
         {
             Refrescar();
+        }
+
+        // Abre la pantalla de pedidos listos en una ventana aparte (para el televisor del salón)
+        private void btnPantallaSalon_Click(object sender, EventArgs e)
+        {
+            if (_pantallaSalon == null || _pantallaSalon.IsDisposed)
+            {
+                FrmPedidosListos pantalla = new FrmPedidosListos(_pedidos, _usuario);
+                _pantallaSalon = pantalla;
+
+                // Al cerrar sesión (se cierra la ventana principal) también se cierra la del salón
+                Form principal = TopLevelControl as Form;
+                if (principal != null)
+                    principal.FormClosed += (s, args) => { if (!pantalla.IsDisposed) pantalla.Close(); };
+
+                pantalla.Show();
+            }
+            else
+            {
+                _pantallaSalon.Activate();
+            }
         }
 
         private void Refrescar()
