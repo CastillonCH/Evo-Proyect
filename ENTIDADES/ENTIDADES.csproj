@@ -42,14 +42,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ENTIDADES_PEDIDO.cs" />
+    <Compile Include="ENTIDAD_CAJA_TURNO.cs" />
     <Compile Include="ENTIDAD_CLIENTE.cs" />
     <Compile Include="ENTIDAD_DETALLE_PEDIDO.cs" />
     <Compile Include="ENTIDAD_EMPLEADO.cs" />
     <Compile Include="ENTIDAD_INSUMO.cs" />
-    <Compile Include="ENTIDAD_MERMA.cs" />
     <Compile Include="ENTIDAD_PLATO.cs" />
     <Compile Include="ENTIDAD_PLATO_INSUMO.cs" />
     <Compile Include="ENTIDAD_PROMOCION.cs" />
+    <Compile Include="ENTIDAD_RECLAMO.cs" />
+    <Compile Include="ENTIDAD_RESUMEN_CAJA.cs" />
     <Compile Include="ENTIDAD_ROL.cs" />
     <Compile Include="ENTIDAD_SEDE.cs" />
     <Compile Include="ENTIDAD_VENTA.cs" />

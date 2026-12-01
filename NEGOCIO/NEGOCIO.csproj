@@ -48,11 +48,12 @@
     <Compile Include="Descuentos\DescuentoPromocion.cs" />
     <Compile Include="Descuentos\IReglaDescuento.cs" />
     <Compile Include="Descuentos\SinDescuento.cs" />
+    <Compile Include="Interfaces\ICajaTurnoRepositorio.cs" />
     <Compile Include="Interfaces\IClienteRepositorio.cs" />
     <Compile Include="Interfaces\IInventarioRepositorio.cs" />
-    <Compile Include="Interfaces\IMermaRepositorio.cs" />
     <Compile Include="Interfaces\IPedidoRepositorio.cs" />
     <Compile Include="Interfaces\IProductoRepositorio.cs" />
+    <Compile Include="Interfaces\IReclamoRepositorio.cs" />
     <Compile Include="Interfaces\IReporteRepositorio.cs" />
     <Compile Include="Interfaces\IUsuarioRepositorio.cs" />
     <Compile Include="Interfaces\IVentaRepositorio.cs" />
@@ -61,8 +62,9 @@
     <Compile Include="Servicios\EstadosPedido.cs" />
     <Compile Include="Servicios\GeneradorCodigo.cs" />
     <Compile Include="Servicios\ServicioAutenticacion.cs" />
+    <Compile Include="Servicios\ServicioCajaTurno.cs" />
     <Compile Include="Servicios\ServicioInventario.cs" />
-    <Compile Include="Servicios\ServicioMerma.cs" />
+    <Compile Include="Servicios\ServicioReclamos.cs" />
     <Compile Include="Servicios\ServicioVenta.cs" />
     <Compile Include="Servicios\ValidadorCliente.cs" />
   </ItemGroup>
