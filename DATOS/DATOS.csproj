@@ -71,6 +71,7 @@
       <Project>{64a89c65-1770-4bdf-9646-d52e5e88e1a1}</Project>
       <Name>NEGOCIO</Name>
     </ProjectReference>
+    <Compile Include="DATOS_PROVEEDOR_ORDEN_COMPRA.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

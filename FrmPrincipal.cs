@@ -17,6 +17,7 @@ namespace RESTAURANTEFINAL
         private Button _botonActivo;
         private Color _colorBotonActivo;
         private Button _btnMermas;
+        private Button _btnProveedoresCompras;
 
         // true cuando el usuario presiona "Cerrar sesión" (Program.cs vuelve a mostrar el login)
         public bool Cerrar_Sesion_Solicitado { get; private set; }
@@ -63,6 +64,7 @@ namespace RESTAURANTEFINAL
             btnAdministracion.Visible = admin;
 
             Asegurar_Boton_Mermas(admin);
+            Asegurar_Boton_Proveedores_Compras(admin);
         }
 
         private void Asegurar_Boton_Mermas(bool visible)
@@ -189,6 +191,57 @@ namespace RESTAURANTEFINAL
         {
             FrmInventario inventario = new FrmInventario(_fabrica.Crear_Servicio_Inventario(), _fabrica.Productos, _usuario);
             Abrir_Formulario(inventario, "Inventario", btnInventario);
+        }
+
+        private void Asegurar_Boton_Proveedores_Compras(bool visible)
+        {
+            Control referencia = (Control)_btnMermas ?? btnInventario;
+            if (_btnProveedoresCompras == null && referencia != null && referencia.Parent != null)
+            {
+                int nuevoTop = referencia.Top + referencia.Height;
+
+                _btnProveedoresCompras = new Button
+                {
+                    Name = "btnProveedoresCompras",
+                    Text = "Proveedores y compras",
+                    Left = referencia.Left,
+                    Top = nuevoTop,
+                    Width = referencia.Width,
+                    Height = referencia.Height,
+                    FlatStyle = btnInventario.FlatStyle,
+                    Font = btnInventario.Font,
+                    BackColor = btnInventario.BackColor,
+                    ForeColor = btnInventario.ForeColor,
+                    TextAlign = btnInventario.TextAlign,
+                    Padding = btnInventario.Padding,
+                    UseVisualStyleBackColor = false
+                };
+                _btnProveedoresCompras.FlatAppearance.BorderSize = 0;
+                _btnProveedoresCompras.Click += btnProveedoresCompras_Click;
+
+                referencia.Parent.Controls.Add(_btnProveedoresCompras);
+
+                int desplazamiento = _btnProveedoresCompras.Height;
+                foreach (Control ctrl in referencia.Parent.Controls)
+                {
+                    if (ctrl != _btnProveedoresCompras && ctrl != _btnMermas && ctrl != btnInventario && ctrl.Top >= nuevoTop)
+                    {
+                        ctrl.Top += desplazamiento;
+                    }
+                }
+            }
+
+            if (_btnProveedoresCompras != null)
+                _btnProveedoresCompras.Visible = visible;
+        }
+
+        private void btnProveedoresCompras_Click(object sender, EventArgs e)
+        {
+            FrmProveedorOrdenCompra form = new FrmProveedorOrdenCompra(
+                _fabrica.Crear_Servicio_Proveedor_Orden_Compra(),
+                _fabrica.Crear_Servicio_Inventario(),
+                _usuario);
+            Abrir_Formulario(form, "Proveedores y órdenes de compra", _btnProveedoresCompras);
         }
 
         private void btnMermas_Click(object sender, EventArgs e)
