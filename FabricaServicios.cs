@@ -14,6 +14,7 @@ namespace RESTAURANTEFINAL
         public IVentaRepositorio Ventas { get; } = new DATOS_VENTA();
         public IInventarioRepositorio Inventario { get; } = new DATOS_INVENTARIO();
         public IMermaRepositorio Mermas { get; } = new DATOS_MERMA();
+        public IProveedorOrdenCompraRepositorio ProveedoresOrdenesCompra { get; } = new DATOS_PROVEEDOR_ORDEN_COMPRA();
         public IUsuarioRepositorio Usuarios { get; } = new DATOS_USUARIO();
         public IReporteRepositorio Reportes { get; } = new DATOS_REPORTE();
         public IReclamoRepositorio Reclamos { get; } = new DATOS_RECLAMO();
@@ -60,6 +61,11 @@ namespace RESTAURANTEFINAL
         public ServicioMerma Crear_Servicio_Merma()
         {
             return new ServicioMerma(Mermas, Inventario);
+        }
+
+        public ServicioProveedorOrdenCompra Crear_Servicio_Proveedor_Orden_Compra()
+        {
+            return new ServicioProveedorOrdenCompra(ProveedoresOrdenesCompra);
         }
 
         public ServicioVenta Crear_Servicio_Venta()

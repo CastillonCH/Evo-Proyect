@@ -255,6 +255,8 @@
       <Project>{6bb21d9c-66a9-49bb-83c4-345384b5eb77}</Project>
       <Name>ENTIDADES</Name>
     </ProjectReference>
+    <Compile Include="FrmProveedorOrdenCompra.cs" />
+    <Compile Include="FrmProveedorOrdenCompra.Designer.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
