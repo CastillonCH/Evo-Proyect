@@ -35,7 +35,7 @@ namespace RESTAURANTEFINAL
 
             // Cada perfil empieza en su pantalla principal
             if (_usuario.Perfil == CAJERO)
-                btnCaja.PerformClick();
+                btnCajaTurno.PerformClick();
             else if (_usuario.Perfil == COCINA)
                 btnCocina.PerformClick();
             else
@@ -53,9 +53,13 @@ namespace RESTAURANTEFINAL
             bool cocina = _usuario.Perfil == COCINA;
 
             btnCaja.Visible = admin || cajero;
+            btnCajaTurno.Visible = admin || cajero;
             btnClientes.Visible = admin || cajero;
+            btnReclamaciones.Visible = admin || cajero;
             btnCocina.Visible = admin || cocina;
             btnInventario.Visible = admin;
+            btnMermas.Visible = admin;
+            btnProveedoresCompras.Visible = admin;
             btnReportes.Visible = admin;
             btnAdministracion.Visible = admin;
         }
@@ -112,9 +116,26 @@ namespace RESTAURANTEFINAL
             Abrir_Formulario(caja, "Caja", btnCaja);
         }
 
+        private void btnCajaTurno_Click(object sender, EventArgs e)
+        {
+            if (_usuario.Perfil != ADMINISTRADOR &&
+                _usuario.Perfil != CAJERO)
+                return;
+
+            FrmCajaTurno cajaTurno = new FrmCajaTurno(_fabrica.Crear_Servicio_Caja_Turno(), _usuario);
+
+            Abrir_Formulario(cajaTurno, "Control de caja", btnCajaTurno);
+        }
+
         private void btnClientes_Click(object sender, EventArgs e)
         {
             Abrir_Formulario(new Cliente(_fabrica.Clientes), "Clientes", btnClientes);
+        }
+
+        private void btnReclamaciones_Click(object sender, EventArgs e)
+        {
+            FrmReclamaciones reclamaciones = new FrmReclamaciones(_fabrica.Crear_Servicio_Reclamos(), _usuario);
+            Abrir_Formulario(reclamaciones, "Libro de Reclamaciones", btnReclamaciones);
         }
 
         private void btnCocina_Click(object sender, EventArgs e)
@@ -126,6 +147,24 @@ namespace RESTAURANTEFINAL
         {
             FrmInventario inventario = new FrmInventario(_fabrica.Crear_Servicio_Inventario(), _fabrica.Productos, _usuario);
             Abrir_Formulario(inventario, "Inventario", btnInventario);
+        }
+
+        private void btnProveedoresCompras_Click(object sender, EventArgs e)
+        {
+            FrmProveedorOrdenCompra form = new FrmProveedorOrdenCompra(
+                _fabrica.Crear_Servicio_Proveedor_Orden_Compra(),
+                _fabrica.Crear_Servicio_Inventario(),
+                _usuario);
+            Abrir_Formulario(form, "Proveedores y órdenes de compra", btnProveedoresCompras);
+        }
+
+        private void btnMermas_Click(object sender, EventArgs e)
+        {
+            FrmMerma merma = new FrmMerma(_fabrica.Crear_Servicio_Merma(),
+                                          _fabrica.Crear_Servicio_Inventario(),
+                                          _fabrica.Inventario,
+                                          _usuario);
+            Abrir_Formulario(merma, "Control de mermas", btnMermas);
         }
 
         private void lblAlerta_Click(object sender, EventArgs e)

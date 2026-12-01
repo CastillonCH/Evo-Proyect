@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using DATOS;
 using NEGOCIO;
 
@@ -13,8 +13,13 @@ namespace RESTAURANTEFINAL
         public IPedidoRepositorio Pedidos { get; } = new DATOS_PEDIDO();
         public IVentaRepositorio Ventas { get; } = new DATOS_VENTA();
         public IInventarioRepositorio Inventario { get; } = new DATOS_INVENTARIO();
+        public IMermaRepositorio Mermas { get; } = new DATOS_MERMA();
+        public IProveedorOrdenCompraRepositorio ProveedoresOrdenesCompra { get; } = new DATOS_PROVEEDOR_ORDEN_COMPRA();
         public IUsuarioRepositorio Usuarios { get; } = new DATOS_USUARIO();
         public IReporteRepositorio Reportes { get; } = new DATOS_REPORTE();
+        public IReclamoRepositorio Reclamos { get; } = new DATOS_RECLAMO();
+
+        public ICajaTurnoRepositorio CajaTurnos { get; } = new DATOS_CAJA_TURNO();
 
         // SOLID: OCP – para agregar un descuento nuevo solo se añade su clase a esta lista
         public List<IReglaDescuento> Reglas_Descuento()
@@ -41,6 +46,26 @@ namespace RESTAURANTEFINAL
         public ServicioInventario Crear_Servicio_Inventario()
         {
             return new ServicioInventario(Inventario);
+        }
+
+        public ServicioReclamos Crear_Servicio_Reclamos()
+        {
+            return new ServicioReclamos(Reclamos);
+        }
+
+        public ServicioCajaTurno Crear_Servicio_Caja_Turno()
+        {
+            return new ServicioCajaTurno(CajaTurnos);
+        }
+
+        public ServicioMerma Crear_Servicio_Merma()
+        {
+            return new ServicioMerma(Mermas, Inventario);
+        }
+
+        public ServicioProveedorOrdenCompra Crear_Servicio_Proveedor_Orden_Compra()
+        {
+            return new ServicioProveedorOrdenCompra(ProveedoresOrdenesCompra);
         }
 
         public ServicioVenta Crear_Servicio_Venta()

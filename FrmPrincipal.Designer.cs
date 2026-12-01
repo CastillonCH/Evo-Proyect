@@ -42,9 +42,13 @@
             this.pnlLateral = new System.Windows.Forms.Panel();
             this.flpMenu = new System.Windows.Forms.FlowLayoutPanel();
             this.btnCaja = new System.Windows.Forms.Button();
+            this.btnCajaTurno = new System.Windows.Forms.Button();
             this.btnClientes = new System.Windows.Forms.Button();
+            this.btnReclamaciones = new System.Windows.Forms.Button();
             this.btnCocina = new System.Windows.Forms.Button();
             this.btnInventario = new System.Windows.Forms.Button();
+            this.btnMermas = new System.Windows.Forms.Button();
+            this.btnProveedoresCompras = new System.Windows.Forms.Button();
             this.btnReportes = new System.Windows.Forms.Button();
             this.btnAdministracion = new System.Windows.Forms.Button();
             this.btnProductos = new System.Windows.Forms.Button();
@@ -192,9 +196,13 @@
             // flpMenu
             // 
             this.flpMenu.Controls.Add(this.btnCaja);
+            this.flpMenu.Controls.Add(this.btnCajaTurno);
             this.flpMenu.Controls.Add(this.btnClientes);
+            this.flpMenu.Controls.Add(this.btnReclamaciones);
             this.flpMenu.Controls.Add(this.btnCocina);
             this.flpMenu.Controls.Add(this.btnInventario);
+            this.flpMenu.Controls.Add(this.btnMermas);
+            this.flpMenu.Controls.Add(this.btnProveedoresCompras);
             this.flpMenu.Controls.Add(this.btnReportes);
             this.flpMenu.Controls.Add(this.btnAdministracion);
             this.flpMenu.Controls.Add(this.btnProductos);
@@ -230,6 +238,26 @@
             this.btnCaja.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCaja.UseVisualStyleBackColor = false;
             this.btnCaja.Click += new System.EventHandler(this.btnCaja_Click);
+            //
+            // btnCajaTurno
+            //
+            this.btnCajaTurno.FlatAppearance.BorderSize = 0;
+            this.btnCajaTurno.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(255, 152, 0);
+            this.btnCajaTurno.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(255, 193, 7);
+            this.btnCajaTurno.BackColor = System.Drawing.Color.FromArgb(18, 18, 18);
+            this.btnCajaTurno.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCajaTurno.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCajaTurno.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCajaTurno.ForeColor = System.Drawing.Color.White;
+            this.btnCajaTurno.Margin = new System.Windows.Forms.Padding(0);
+            this.btnCajaTurno.Name = "btnCajaTurno";
+            this.btnCajaTurno.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnCajaTurno.Size = new System.Drawing.Size(230, 48);
+            this.btnCajaTurno.Text = "Control de caja";
+            this.btnCajaTurno.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCajaTurno.UseVisualStyleBackColor = false;
+            this.btnCajaTurno.Visible = false;
+            this.btnCajaTurno.Click += new System.EventHandler(this.btnCajaTurno_Click);
             // 
             // btnClientes
             // 
@@ -249,6 +277,25 @@
             this.btnClientes.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClientes.UseVisualStyleBackColor = false;
             this.btnClientes.Click += new System.EventHandler(this.btnClientes_Click);
+            // 
+            // btnReclamaciones
+            // 
+            this.btnReclamaciones.FlatAppearance.BorderSize = 0;
+            this.btnReclamaciones.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
+            this.btnReclamaciones.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnReclamaciones.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
+            this.btnReclamaciones.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReclamaciones.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReclamaciones.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReclamaciones.ForeColor = System.Drawing.Color.White;
+            this.btnReclamaciones.Margin = new System.Windows.Forms.Padding(0);
+            this.btnReclamaciones.Name = "btnReclamaciones";
+            this.btnReclamaciones.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnReclamaciones.Size = new System.Drawing.Size(230, 48);
+            this.btnReclamaciones.Text = "Libro de Reclamaciones";
+            this.btnReclamaciones.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnReclamaciones.UseVisualStyleBackColor = false;
+            this.btnReclamaciones.Click += new System.EventHandler(this.btnReclamaciones_Click);
             // 
             // btnCocina
             // 
@@ -287,6 +334,44 @@
             this.btnInventario.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnInventario.UseVisualStyleBackColor = false;
             this.btnInventario.Click += new System.EventHandler(this.btnInventario_Click);
+            // 
+            // btnMermas
+            // 
+            this.btnMermas.FlatAppearance.BorderSize = 0;
+            this.btnMermas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
+            this.btnMermas.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnMermas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
+            this.btnMermas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMermas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMermas.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMermas.ForeColor = System.Drawing.Color.White;
+            this.btnMermas.Margin = new System.Windows.Forms.Padding(0);
+            this.btnMermas.Name = "btnMermas";
+            this.btnMermas.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnMermas.Size = new System.Drawing.Size(230, 48);
+            this.btnMermas.Text = "Control de mermas";
+            this.btnMermas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMermas.UseVisualStyleBackColor = false;
+            this.btnMermas.Click += new System.EventHandler(this.btnMermas_Click);
+            // 
+            // btnProveedoresCompras
+            // 
+            this.btnProveedoresCompras.FlatAppearance.BorderSize = 0;
+            this.btnProveedoresCompras.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
+            this.btnProveedoresCompras.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(193)))), ((int)(((byte)(7)))));
+            this.btnProveedoresCompras.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
+            this.btnProveedoresCompras.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnProveedoresCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnProveedoresCompras.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnProveedoresCompras.ForeColor = System.Drawing.Color.White;
+            this.btnProveedoresCompras.Margin = new System.Windows.Forms.Padding(0);
+            this.btnProveedoresCompras.Name = "btnProveedoresCompras";
+            this.btnProveedoresCompras.Padding = new System.Windows.Forms.Padding(18, 0, 0, 0);
+            this.btnProveedoresCompras.Size = new System.Drawing.Size(230, 48);
+            this.btnProveedoresCompras.Text = "Proveedores y compras";
+            this.btnProveedoresCompras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnProveedoresCompras.UseVisualStyleBackColor = false;
+            this.btnProveedoresCompras.Click += new System.EventHandler(this.btnProveedoresCompras_Click);
             // 
             // btnReportes
             // 
@@ -521,9 +606,14 @@
         private System.Windows.Forms.Panel pnlLateral;
         private System.Windows.Forms.FlowLayoutPanel flpMenu;
         private System.Windows.Forms.Button btnCaja;
+
+        private System.Windows.Forms.Button btnCajaTurno;
         private System.Windows.Forms.Button btnClientes;
+        private System.Windows.Forms.Button btnReclamaciones;
         private System.Windows.Forms.Button btnCocina;
         private System.Windows.Forms.Button btnInventario;
+        private System.Windows.Forms.Button btnMermas;
+        private System.Windows.Forms.Button btnProveedoresCompras;
         private System.Windows.Forms.Button btnReportes;
         private System.Windows.Forms.Button btnAdministracion;
         private System.Windows.Forms.Button btnProductos;

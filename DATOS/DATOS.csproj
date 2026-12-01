@@ -43,15 +43,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CONEXION.cs" />
+    <Compile Include="DATOS_CAJA_TURNO.cs" />
     <Compile Include="DATOS_CLIENTE.cs" />
     <Compile Include="DATOS_DETALLE_PEDIDO.cs" />
     <Compile Include="DATOS_EMPLEADO.cs" />
     <Compile Include="DATOS_INSUMO.cs" />
     <Compile Include="DATOS_INVENTARIO.cs" />
+    <Compile Include="DATOS_MERMA.cs" />
     <Compile Include="DATOS_PEDIDO.cs" />
     <Compile Include="DATOS_PLATO.cs" />
     <Compile Include="DATOS_PLATO_INSUMO.cs" />
     <Compile Include="DATOS_PROMOCION.cs" />
+    <Compile Include="DATOS_PROVEEDOR_ORDEN_COMPRA.cs" />
+    <Compile Include="DATOS_RECLAMO.cs" />
     <Compile Include="DATOS_REPORTE.cs" />
     <Compile Include="DATOS_ROL.cs" />
     <Compile Include="DATOS_SEDE.cs" />

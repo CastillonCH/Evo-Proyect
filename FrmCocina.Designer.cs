@@ -49,6 +49,7 @@
             this.lblRojo = new System.Windows.Forms.Label();
             this.lblActualizado = new System.Windows.Forms.Label();
             this.btnActualizar = new System.Windows.Forms.Button();
+            this.btnPantallaSalon = new System.Windows.Forms.Button();
             this.timerRefresco = new System.Windows.Forms.Timer(this.components);
             this.tlpColumnas.SuspendLayout();
             this.pnlPendiente.SuspendLayout();
@@ -238,6 +239,7 @@
             this.pnlBarra.Controls.Add(this.lblRojo);
             this.pnlBarra.Controls.Add(this.lblActualizado);
             this.pnlBarra.Controls.Add(this.btnActualizar);
+            this.pnlBarra.Controls.Add(this.btnPantallaSalon);
             this.pnlBarra.BackColor = System.Drawing.Color.White;
             this.pnlBarra.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlBarra.Location = new System.Drawing.Point(0, 0);
@@ -318,6 +320,22 @@
             this.btnActualizar.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
             this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
             // 
+            // btnPantallaSalon
+            // 
+            this.btnPantallaSalon.FlatAppearance.BorderSize = 0;
+            this.btnPantallaSalon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(152)))), ((int)(((byte)(0)))));
+            this.btnPantallaSalon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPantallaSalon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPantallaSalon.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPantallaSalon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
+            this.btnPantallaSalon.Location = new System.Drawing.Point(430, 9);
+            this.btnPantallaSalon.Name = "btnPantallaSalon";
+            this.btnPantallaSalon.Size = new System.Drawing.Size(180, 32);
+            this.btnPantallaSalon.TabIndex = 1;
+            this.btnPantallaSalon.Text = "Pantalla del salón";
+            this.btnPantallaSalon.UseVisualStyleBackColor = false;
+            this.btnPantallaSalon.Click += new System.EventHandler(this.btnPantallaSalon_Click);
+            // 
             // timerRefresco
             // 
             this.timerRefresco.Interval = 10000;
@@ -382,6 +400,7 @@
         private System.Windows.Forms.Label lblRojo;
         private System.Windows.Forms.Label lblActualizado;
         private System.Windows.Forms.Button btnActualizar;
+        private System.Windows.Forms.Button btnPantallaSalon;
         private System.Windows.Forms.Timer timerRefresco;
     }
 }

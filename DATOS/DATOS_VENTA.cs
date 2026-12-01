@@ -199,6 +199,33 @@ namespace DATOS
                 SqlTransaction transaccion = connection.BeginTransaction();
                 try
                 {
+
+                    // Verifica que la sede tenga una caja abierta.
+                    // Mantiene el bloqueo hasta finalizar la venta.
+                    using (SqlCommand cmdCaja = new SqlCommand(
+                        "SELECT Fec_Apertura FROM Caja_Turno " +
+                        "WITH (UPDLOCK, HOLDLOCK) " +
+                        "WHERE ID_Sede = @ID_Sede AND Estado = 'Abierta'",
+                        connection, transaccion))
+                    {
+                        cmdCaja.Parameters.AddWithValue(
+                            "@ID_Sede", pedido.ID_Sede);
+
+                        object apertura = cmdCaja.ExecuteScalar();
+
+                        if (apertura == null || apertura == DBNull.Value)
+                        {
+                            throw new InvalidOperationException(
+                                "Debe abrir la caja de la sede antes de cobrar.");
+                        }
+                    }
+                    // Utiliza la hora del servidor para registrar el cobro.
+                    using (SqlCommand cmdFecha = new SqlCommand(
+                        "SELECT GETDATE()", connection, transaccion))
+                    {
+                        pedido.Fecha = Convert.ToDateTime(
+                            cmdFecha.ExecuteScalar());
+                    }
                     // 1. Códigos nuevos (las tablas quedan bloqueadas hasta el COMMIT)
                     string idPedido = GeneradorCodigo.Siguiente(
                         CONEXION.Ultimo_Codigo(connection, transaccion, "Pedido", "ID_Pedido", "P", 5), "P", 5);
