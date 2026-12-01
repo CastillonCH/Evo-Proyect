@@ -68,11 +68,20 @@
     <Compile Include="FrmCaja.Designer.cs">
       <DependentUpon>FrmCaja.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmCajaTurno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCajaTurno.Designer.cs">
+      <DependentUpon>FrmCajaTurno.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmCocina.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmCocina.Designer.cs">
       <DependentUpon>FrmCocina.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmHistorialCaja.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmInventario.cs">
       <SubType>Form</SubType>
