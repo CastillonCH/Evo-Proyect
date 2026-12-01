@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Windows.Forms;
 using ENTIDADES;
 using NEGOCIO;
@@ -14,6 +15,10 @@ namespace RESTAURANTEFINAL
     {
         private readonly IPedidoRepositorio _pedidos;
         private readonly ENTIDAD_USUARIO _usuario;
+
+        // Pedidos que ya estaban en "Listo" en la actualización anterior (para detectar los nuevos)
+        private HashSet<string> _listosAnteriores = new HashSet<string>();
+        private bool _primeraCarga = true;
 
         // SOLID: DIP – la pantalla solo conoce IPedidoRepositorio (el mismo contrato que usa Cocina)
         public FrmPedidosListos(IPedidoRepositorio pedidos, ENTIDAD_USUARIO usuario)
@@ -34,8 +39,21 @@ namespace RESTAURANTEFINAL
             Refrescar();
         }
 
+        // F11 pone o quita la pantalla completa (para el televisor del salón); Esc la quita
         private void FrmPedidosListos_KeyDown(object sender, KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.F11)
+                Pantalla_Completa(FormBorderStyle != FormBorderStyle.None);
+            else if (e.KeyCode == Keys.Escape)
+                Pantalla_Completa(false);
+        }
+
+        private void Pantalla_Completa(bool activar)
+        {
+            // Se pasa por Normal para que Windows recalcule el tamaño sin bordes
+            WindowState = FormWindowState.Normal;
+            FormBorderStyle = activar ? FormBorderStyle.None : FormBorderStyle.Sizable;
+            WindowState = FormWindowState.Maximized;
         }
 
         private void Refrescar()
@@ -65,8 +83,18 @@ namespace RESTAURANTEFINAL
                 .Select(p => p.ID_Pedido)
                 .ToList();
 
-            Llenar_Columna(flpPreparacion, enPreparacion, Color.White, Estilo.Negro);
-            Llenar_Columna(flpListo, listos, Estilo.Verde, Color.White);
+            // Los que acaban de pasar a "Listo" se resaltan en naranja y suena un aviso
+            // (en la primera carga no, para que no suene por pedidos que ya estaban listos)
+            HashSet<string> nuevos = _primeraCarga
+                ? new HashSet<string>()
+                : new HashSet<string>(listos.Where(id => !_listosAnteriores.Contains(id)));
+            if (nuevos.Count > 0)
+                SystemSounds.Exclamation.Play();
+            _listosAnteriores = new HashSet<string>(listos);
+            _primeraCarga = false;
+
+            Llenar_Columna(flpPreparacion, enPreparacion, Color.White, Estilo.Negro, new HashSet<string>());
+            Llenar_Columna(flpListo, listos, Estilo.Verde, Color.White, nuevos);
 
             lblPreparacion.Text = "En preparación (" + enPreparacion.Count + ")";
             lblListo.Text = "¡Listo, acérquese! (" + listos.Count + ")";
@@ -74,13 +102,16 @@ namespace RESTAURANTEFINAL
             lblActualizado.Text = "Actualizado: " + DateTime.Now.ToString("HH:mm:ss");
         }
 
-        private void Llenar_Columna(FlowLayoutPanel columna, List<string> numeros, Color fondo, Color letra)
+        private void Llenar_Columna(FlowLayoutPanel columna, List<string> numeros, Color fondo, Color letra, HashSet<string> resaltados)
         {
             columna.SuspendLayout();
             foreach (Control numero in columna.Controls.Cast<Control>().ToList())
                 numero.Dispose();
             foreach (string idPedido in numeros)
-                columna.Controls.Add(Crear_Numero(idPedido, fondo, letra));
+            {
+                bool nuevo = resaltados.Contains(idPedido);
+                columna.Controls.Add(Crear_Numero(idPedido, nuevo ? Estilo.Acento : fondo, nuevo ? Estilo.Negro : letra));
+            }
             columna.ResumeLayout();
         }
 
