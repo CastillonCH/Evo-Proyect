@@ -18,7 +18,6 @@ namespace NEGOCIO
         // idSede o estado = null significa "todos"
         List<ENTIDAD_RECLAMO> Cargar_Reclamos(string idSede, string estado);
 
-        // false si el reclamo ya no estaba pendiente
         bool Responder(string idReclamo, string respuesta);
     }
 }

@@ -6,9 +6,6 @@ using ENTIDADES;
 
 namespace NEGOCIO
 {
-    // SOLID: SRP – Todo lo que es "inventario": cuánto consume un pedido según la receta,
-    // si alcanza el stock y el registro de abastecimientos.
-    // SOLID: DIP – Recibe IInventarioRepositorio por constructor.
     public class ServicioInventario
     {
         private readonly IInventarioRepositorio _repositorio;

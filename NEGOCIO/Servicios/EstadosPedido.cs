@@ -9,7 +9,6 @@
         public const string ENTREGADO = "Entregado";
         public const string ANULADO = "Anulado";
 
-        // Pendiente → En preparación → Listo → Entregado (null si ya no avanza)
         public static string Siguiente(string estado)
         {
             switch (estado)

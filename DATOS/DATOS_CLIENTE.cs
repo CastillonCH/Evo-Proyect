@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-//
 using ENTIDADES;
 using NEGOCIO;
 using System.Data;
@@ -101,7 +100,6 @@ namespace DATOS
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
 
-                        // Agregar los parámetros correspondientes al procedimiento almacenado
                         cmd.Parameters.AddWithValue("@ID_Cliente", cliente.ID_Cliente);
                         cmd.Parameters.AddWithValue("@Nom_Cliente", cliente.Nom_Cliente);
                         cmd.Parameters.AddWithValue("@Ape_Cliente", cliente.Ape_Cliente);

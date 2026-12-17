@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-//
 using ENTIDADES;
 using System.Data;
 using System.Data.SqlClient;
@@ -25,7 +24,6 @@ namespace DATOS
                     {
                         cmd.CommandType = CommandType.StoredProcedure; // Especificamos que es un procedimiento almacenado
 
-                        // Agregar los parámetros correspondientes al procedimiento almacenado
                         cmd.Parameters.AddWithValue("@ID_Detalle_Pedido", detallePedido.ID_Detalle_Pedido);
                         cmd.Parameters.AddWithValue("@ID_Pedido", detallePedido.ID_Pedido);
                         cmd.Parameters.AddWithValue("@ID_Plato", detallePedido.ID_Plato);
@@ -56,7 +54,6 @@ namespace DATOS
                     {
                         cmd.CommandType = CommandType.StoredProcedure; // Especificamos que es un procedimiento almacenado
 
-                        // Agregar los parámetros correspondientes al procedimiento almacenado
                         cmd.Parameters.AddWithValue("@ID_Detalle_Pedido", detallePedido.ID_Detalle_Pedido);
                         cmd.Parameters.AddWithValue("@ID_Pedido", detallePedido.ID_Pedido);
                         cmd.Parameters.AddWithValue("@ID_Plato", detallePedido.ID_Plato);

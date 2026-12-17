@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-//
 using ENTIDADES;
 using System.Data;
 using System.Data.SqlClient;
@@ -121,7 +120,6 @@ namespace DATOS
             }
         }
 
-        // Método para cargar los departamentos
         public DataTable Cargar_Departamentos()
         {
             string query = "SELECT ID_Departamento, Nom_Departamento FROM Departamento";

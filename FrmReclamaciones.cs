@@ -9,7 +9,6 @@ using NEGOCIO;
 
 namespace RESTAURANTEFINAL
 {
-    // Libro de Reclamaciones: el cajero o el administrador registra la hoja a partir del comprobante;
     // el administrador responde y la marca como atendida. Los pendientes fuera de plazo se resaltan en rojo.
     public partial class FrmReclamaciones : Form
     {

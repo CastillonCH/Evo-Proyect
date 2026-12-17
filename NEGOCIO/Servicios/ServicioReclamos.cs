@@ -19,9 +19,6 @@ namespace NEGOCIO
         public const string ATENDIDO = "Atendido";
     }
 
-    // SOLID: SRP – Reglas del Libro de Reclamaciones: qué datos son obligatorios,
-    // quién puede responder y el plazo de respuesta.
-    // SOLID: DIP – Recibe IReclamoRepositorio por constructor.
     public class ServicioReclamos
     {
         // Plazo para responder al consumidor (días hábiles)

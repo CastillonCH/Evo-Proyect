@@ -6,9 +6,6 @@ using ENTIDADES;
 
 namespace NEGOCIO
 {
-    // SOLID: SRP – Coordina el cobro: valida, calcula, revisa stock y manda registrar la venta.
-    //        No sabe calcular descuentos (CalculadoraPedido) ni descontar insumos (ServicioInventario).
-    // SOLID: DIP – Todas sus dependencias llegan por constructor como abstracciones o servicios.
     public class ServicioVenta
     {
         public const string CLIENTE_VARIOS = "C0000";

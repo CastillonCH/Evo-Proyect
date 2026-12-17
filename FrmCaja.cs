@@ -270,7 +270,6 @@ namespace RESTAURANTEFINAL
 
             try
             {
-                // 1. Avisar ANTES de cobrar si algún insumo de la receta no alcanza
                 List<ENTIDAD_CONSUMO_INSUMO> faltantes = _servicioVenta.Insumos_Faltantes(_pedido);
                 if (faltantes.Count > 0)
                 {
@@ -282,10 +281,8 @@ namespace RESTAURANTEFINAL
                     return;
                 }
 
-                // 2. Pedido + Detalle + Venta + Detalle_Venta + Inventario en una sola transacción
                 ENTIDAD_RESULTADO_VENTA resultado = _servicioVenta.Cobrar(_pedido, comprobante);
 
-                // 3. Comprobante imprimible
                 _lineasComprobante = Armar_Comprobante(resultado, comprobante);
                 MessageBox.Show("Venta registrada: " + resultado.ID_Venta + "\nPedido " + resultado.ID_Pedido + " enviado a cocina.",
                                 "Cobro exitoso", MessageBoxButtons.OK, MessageBoxIcon.Information);

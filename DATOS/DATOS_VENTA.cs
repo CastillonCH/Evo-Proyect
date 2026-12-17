@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-//
 using ENTIDADES;
 using NEGOCIO;
 using System.Data;
@@ -189,7 +188,6 @@ namespace DATOS
             }
         }
 
-        // Registra toda la venta en UNA transacción: si algo falla no se guarda nada (todo o nada)
         public ENTIDAD_RESULTADO_VENTA Registrar_Venta(ENTIDAD_PEDIDO_CAJA pedido, ENTIDAD_RESUMEN_PEDIDO resumen,
                                                        string tipoComprobante, List<ENTIDAD_CONSUMO_INSUMO> consumos)
         {
@@ -226,7 +224,6 @@ namespace DATOS
                         pedido.Fecha = Convert.ToDateTime(
                             cmdFecha.ExecuteScalar());
                     }
-                    // 1. Códigos nuevos (las tablas quedan bloqueadas hasta el COMMIT)
                     string idPedido = GeneradorCodigo.Siguiente(
                         CONEXION.Ultimo_Codigo(connection, transaccion, "Pedido", "ID_Pedido", "P", 5), "P", 5);
                     string idVenta = GeneradorCodigo.Siguiente(
@@ -234,7 +231,6 @@ namespace DATOS
                     string ultimoDP = CONEXION.Ultimo_Codigo(connection, transaccion, "Detalle_Pedido", "ID_Detalle_Pedido", "DP", 5);
                     string ultimoDV = CONEXION.Ultimo_Codigo(connection, transaccion, "Detalle_Venta", "ID_Detalle_Venta", "DV", 5);
 
-                    // 2. Pedido (entra a cocina como Pendiente)
                     string queryPedido = "INSERT INTO Pedido (ID_Pedido, ID_Cliente, Fec_Pedido, Estado_Pedido, Observaciones, Tipo_Pedido, ID_Sede) " +
                                          "VALUES (@ID_Pedido, @ID_Cliente, @Fecha, 'Pendiente', @Observaciones, @Tipo_Pedido, @ID_Sede)";
                     using (SqlCommand cmd = new SqlCommand(queryPedido, connection, transaccion))
@@ -248,7 +244,6 @@ namespace DATOS
                         cmd.ExecuteNonQuery();
                     }
 
-                    // 3. Venta (cabecera del comprobante)
                     string queryVenta = "INSERT INTO Venta (ID_Venta, ID_Pedido, Fec_Venta, Monto_Total, ID_Metodo_Pago, ID_Sede, Tipo_Comprobante, RUC, Razon_Social) " +
                                         "VALUES (@ID_Venta, @ID_Pedido, @Fecha, @Monto_Total, @ID_Metodo_Pago, @ID_Sede, @Tipo_Comprobante, @RUC, @Razon_Social)";
                     using (SqlCommand cmd = new SqlCommand(queryVenta, connection, transaccion))
@@ -265,7 +260,6 @@ namespace DATOS
                         cmd.ExecuteNonQuery();
                     }
 
-                    // 4. Detalle_Pedido y Detalle_Venta (una fila por producto)
                     foreach (ENTIDAD_LINEA_PEDIDO linea in pedido.Lineas)
                     {
                         string idDetallePedido = GeneradorCodigo.Siguiente(ultimoDP, "DP", 5);
@@ -292,7 +286,6 @@ namespace DATOS
                         }
                     }
 
-                    // 5. Descuento de insumos según la receta (solo si alcanza el stock)
                     foreach (ENTIDAD_CONSUMO_INSUMO consumo in consumos)
                     {
                         string queryStock = "UPDATE Inventario SET Cant_Total = Cant_Total - @Cantidad " +
